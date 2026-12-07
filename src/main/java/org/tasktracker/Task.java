@@ -16,4 +16,10 @@ public class Task {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = this.createdAt;
     }
+
+    public String jsonFormatString(){
+        return """
+                {"id": %d, "description": "%s", "status": "%s", "createdAt": "%s", "updatedAt": "%s"}"""
+                .formatted(id, description, status, createdAt, updatedAt);
+    }
 }

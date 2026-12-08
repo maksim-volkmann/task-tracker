@@ -32,15 +32,17 @@ public class Main {
 //                    System.out.println(fileContent);
                     if(fileContent.strip().equals("[]")){
                         fileContent = "[" + new Task(1, args[1]).jsonFormatString() + "]";
+                        System.out.println("Task added successfully (ID: 1)");
                     }else{
                         final String idKey = "\"id\": ";
                         int lastIdKeyIndex = fileContent.lastIndexOf(idKey);
                         int firstCommaAfterId = fileContent.indexOf(",", lastIdKeyIndex);
-                        int lastId = Integer.parseInt(fileContent.substring(lastIdKeyIndex + idKey.length(), firstCommaAfterId));
+                        int nextId = Integer.parseInt(fileContent.substring(lastIdKeyIndex + idKey.length(), firstCommaAfterId)) + 1;
                         fileContent = fileContent.strip();
                         fileContent = fileContent.substring(0, fileContent.length() - 1);
 //
-                        fileContent = fileContent + "," + new Task(lastId + 1, args[1]).jsonFormatString() + "]";
+                        fileContent = fileContent + "," + new Task(nextId, args[1]).jsonFormatString() + "]";
+                        System.out.println("Task added successfully (ID: " + nextId + ")");
                     }
                     Files.writeString(jsonFile, fileContent);
                 } catch(IOException e){
